@@ -2,9 +2,6 @@
 session_start();
 require_once 'ydbConnectTest1202.php';
 
-
-
-
 ?>
 
 
@@ -54,14 +51,14 @@ require_once 'ydbConnectTest1202.php';
 
                 echo('<table class="table">'."\n");
 
-                echo "<tr><th>Make</th><th>Year</th><th>Mileage</th></tr>\n";
+                echo "<tr><th>Year</th><th>Make</th><th>Mileage</th></tr>\n";
 
                 $stmt = $pdo -> query("SELECT make, year, mileage, autos_id FROM autos");
 
                 while ( $row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                    echo "<tr><td>";   echo(htmlentities($row['make']));
+                    echo "<tr><td>";   echo(htmlentities($row['year']));
                     
-                    echo "</td><td>";  echo(htmlentities($row['year']));
+                    echo "</td><td>";  echo(htmlentities($row['make']));
                     
                     echo "</td><td>";  echo(htmlentities($row['mileage']));  echo "</td><tr>\n";
                 }           
